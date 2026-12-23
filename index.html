@@ -74,7 +74,7 @@ aside{display:none;margin-bottom:18px}.expanded aside{display:block}
 <g class="plane"><path d="M119 142L411 48 212 165Z" fill="url(#tip)"/><path d="M212 165L411 48 216 228Z" fill="#d83e23"/><path d="M216 228L237 178 411 48Z" fill="#ffb14c"/><path d="M237 178L411 48 329 244Z" fill="url(#wing)"/><path d="M119 142L411 48 237 178" fill="none" stroke="#ffe3a4" stroke-width="2" stroke-linejoin="round"/></g>
 <use href="#cloud" transform="translate(42 216) scale(.85)" fill="url(#mist)" opacity=".7"/>
 </svg><button class="glass"></button><div class="controls"></div></div></div></div>
-<main><aside class="searchOnly" id="filters"><div class="row"><b>ตัวกรอง</b><button class="clear" onclick="clearSearch()">ล้างทั้งหมด</button></div><div id="groups"></div><button class="go" id="apply" onclick="expand(false)"></button></aside><div class="results"><div class="row"><h2 aria-live="polite"></h2><span class="tag">ข้อมูลตัวอย่าง</span></div><div class="bar"><button class="searchOnly pill" id="mobileFilters" aria-expanded="false" aria-controls="filters" onclick="expand(true)">ตัวกรอง</button><div class="searchOnly" id="chips"></div><nav></nav><div class="row"><select aria-label="พื้นที่"><option>ทุกพื้นที่</option><option>ในประเทศ</option><option>ต่างประเทศ</option></select><select id="sort" aria-label="การเรียง"><option>แนะนำก่อน</option><option>ใกล้ปิดรับก่อน</option></select></div></div><p id="hint" class="searchOnly" hidden></p><section></section><footer class="tag">OKARDDEE • ประกาศจำลองสำหรับทดลองใช้งาน</footer></div></main><dialog></dialog>
+<main><aside class="searchOnly" id="filters"><div class="row"><b>ตัวกรอง</b><button class="clear" onclick="clearSearch()">ล้างทั้งหมด</button></div><div id="groups"></div><button class="go" id="apply" onclick="expand(false)"></button></aside><div class="results"><div class="row"><h2 aria-live="polite"></h2><span class="tag">ข้อมูลตัวอย่าง</span></div><div class="bar"><button class="searchOnly pill" id="mobileFilters" aria-expanded="false" aria-controls="filters" onclick="expand(true)">ตัวกรอง</button><div class="searchOnly" id="chips"></div><nav></nav><div class="row"><select aria-label="พื้นที่"><option>ทุกพื้นที่</option><option>ในประเทศ</option><option>ต่างประเทศ</option></select><select id="sort" aria-label="การเรียง"><option>แนะนำก่อน</option><option>ใกล้ปิดรับก่อน</option></select></div></div><p id="hint" class="searchOnly" hidden></p><section></section><footer class="tag">OKARDDEE • ประกาศจำลองสำหรับทดลองใช้งาน<br>สถิติรวมจัดเก็บเฉพาะรหัสประกาศ ประเภทการกด และรหัสสุ่มช่วงสั้นเพื่อป้องกันนับซ้ำ</footer></div></main><dialog></dialog>
 <script>
 const $=q=>document.querySelector(q),cats=['ทั้งหมด','ทุน','ประกวดแข่งขัน','อบรมและพัฒนา'],colors=['','#164db1','#c63e18','#006758'],data=[
 [1,'ทุนเรียนต่อปริญญาโทที่ญี่ปุ่น','ญี่ปุ่น','ผู้จบปริญญาตรี','ค่าเล่าเรียนเต็มจำนวน พร้อมเงินช่วยเหลือรายเดือน','15 ม.ค. 2570'],
@@ -206,11 +206,52 @@ const totals=viewIds.map((_,i)=>readCount(i))
 function viewBadge(i){
  return '<span class="views" data-view="'+i+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><span>'+viewLabel(i)+'</span></span>'
 }
-function viewLabel(i){return 'เปิดดูในเบราว์เซอร์นี้ '+totals[i].toLocaleString('th-TH')+' ครั้ง'}
+const analyticsURL='https://okarddee-analytics.paipenbydrppai.workers.dev'
+const onlineStats=location.origin==='https://supinanreo10.github.io'
+let sharedStats=null, statsQueue=Promise.resolve(),statsUnavailable=false
+function loadStats(payload=null){
+ if(!onlineStats)return
+ statsQueue=statsQueue.then(async()=>{
+  try{
+   const options=payload?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),keepalive:true}:{cache:'no-store'}
+   const response=await fetch(analyticsURL+(payload?'/event':'/stats'),options)
+   if(!response.ok)throw Error('stats')
+   const result=await response.json()
+   if(!result.ok||!Array.isArray(result.stats))throw Error('stats')
+   sharedStats=result.stats;statsUnavailable=false
+  }catch{statsUnavailable=true;if(payload){const key='okarddee.recent.'+payload.id+'.'+payload.kind;delete lastCount[key];try{localStorage.removeItem(key)}catch{}}}
+  viewIds.forEach((_,i)=>refreshView(i))
+ })
+}
+let shortToken=null
+function eventToken(){
+ const bucket=Math.floor(Date.now()/1800000)
+ try{const stored=JSON.parse(localStorage.getItem('okarddee.analytics.session')||'null');if(stored?.bucket===bucket)shortToken=stored}catch{}
+ if(!shortToken||shortToken.bucket!==bucket){
+  shortToken={bucket,token:crypto.randomUUID()}
+  try{localStorage.setItem('okarddee.analytics.session',JSON.stringify(shortToken))}catch{}
+ }
+ return shortToken.token
+}
+const lastCount={}
+function recordAnalytics(i,kind){
+ if(!onlineStats)return
+ const key='okarddee.recent.'+viewIds[i]+'.'+kind,now=Date.now()
+ let prev=lastCount[key]||0
+ try{prev=Math.max(prev,Number(localStorage.getItem(key))||0)}catch{}
+ if(now-prev<1800000)return
+ const token=eventToken()
+ lastCount[key]=now
+ try{localStorage.setItem(key,String(now))}catch{}
+ loadStats({id:viewIds[i],kind,token})
+}
+function sharedCount(i,kind){return sharedStats?.find(x=>x.opportunity===viewIds[i]&&x.kind===kind)?.total||0}
+function viewLabel(i){return onlineStats?(sharedStats?'เข้าชม '+sharedCount(i,'view').toLocaleString('th-TH')+' ครั้ง · บันทึก '+sharedCount(i,'save').toLocaleString('th-TH')+' ครั้ง'+(statsUnavailable?' (ล่าสุดที่โหลดได้)':''):(statsUnavailable?'สถิติยังไม่พร้อม':'กำลังโหลดสถิติ')):'เปิดดูในเบราว์เซอร์นี้ '+totals[i].toLocaleString('th-TH')+' ครั้ง'}
 function refreshView(i){
  if(document.querySelectorAll)document.querySelectorAll('[data-view="'+i+'"] span').forEach(el=>el.textContent=viewLabel(i))
 }
 function countView(i){
+ if(onlineStats){recordAnalytics(i,"view");return}
  totals[i]=Math.max(readCount(i),totals[i])+1
  try{localStorage[storageKey(i)]=String(totals[i])}catch{}
  refreshView(i)
@@ -273,7 +314,7 @@ if(typeof requestAnimationFrame==='function'){
 }
 setInterval(()=>{if(!paused&&!modal.open&&picks.length>1&&!document.hidden&&!$('.visual').matches(':hover,:focus-within')){idx=(idx+1)%picks.length;show()}},5500)
 let dayKey=days(0);setInterval(()=>{if(dayKey!==days(0)){dayKey=days(0);draw()}},60000)
-function save(i){ids=ids.includes(i)?ids.filter(x=>x!==i):ids.concat(i);try{localStorage.okarddee=JSON.stringify(ids)}catch{}draw()}
+function save(i){if(!ids.includes(i))recordAnalytics(i,'save');ids=ids.includes(i)?ids.filter(x=>x!==i):ids.concat(i);try{localStorage.okarddee=JSON.stringify(ids)}catch{}draw()}
 function detail(i){let [c,t,l,a,b,e]=data[i];modal.innerHTML='<div class="row">'+cats[c]+' • '+l+'<button class="pill" onclick="modal.close()">ปิด ×</button></div><h2>'+t+'</h2><b>ใครสมัครได้</b><p>'+a+'</p><b>สิ่งที่ได้รับ</b><p>'+b+'</p><b>ปิดรับ '+e+'</b><p class="tag">ประกาศจำลอง ยังไม่มีลิงก์สมัครจริง</p><button class="go" onclick="modal.close();save('+i+')">'+(ids.includes(i)?'นำออกจากรายการ':'บันทึกไว้ในเครื่องนี้')+'</button>';modal.showModal();countView(i)}
 function resetAll(s=false){only=s;sort.selectedIndex=0;cat=area.selectedIndex=0;q.value='';draw()}
 $('#saved').onclick=()=>{resetAll(!only);$('main').scrollIntoView()}
@@ -282,6 +323,7 @@ q.oninput=area.onchange=draw;$('form').onsubmit=e=>{e.preventDefault();draw();$(
 sort.onchange=draw
 $('#saved').onclick=()=>{if(finding){only=!only;draw()}else resetAll(!only);$('main').scrollIntoView()}
 $('form').onsubmit=e=>{e.preventDefault();if(!finding)enterSearch();else{draw();expand(false)}}
+if(onlineStats){loadStats();setInterval(()=>{if(!document.hidden)loadStats()},60000)}
 window.addEventListener('popstate',route)
 route()
 </script></html>
