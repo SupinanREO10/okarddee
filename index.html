@@ -53,6 +53,7 @@ aside{display:none;margin-bottom:18px}.expanded aside{display:block}
 .find .bar{margin-bottom:12px}.find .label{font-size:13px}.find article{padding:16px}
 }
 @media(max-width:380px){header img{width:35px}header button:first-child{font-size:19px}#saved svg{display:none}}
+.views{display:inline-flex;align-items:center;gap:6px;color:#536480;font-size:13px;font-weight:400;font-variant-numeric:tabular-nums}.views svg{width:17px;height:17px}.glass .views,.glass .views span{color:#e2e8ff;font-size:12px}.glass .views{margin-top:4px}article .views{margin:0 0 12px}article p,.find article p{margin-bottom:12px}.glass{bottom:13%}@media(max-width:740px){.glass{bottom:19%;padding:8px 14px}.glass b{margin-top:2px;font-size:15px}.glass .views{margin-top:0}}
 </style>
 <div class="dark"><header><button onclick="home()"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xMDUgLTg0IDE0NjQgMTQ2NCI+PGcgaWQ9Ik9EIiBmaWxsPSIjRjU0ODI0IiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxwYXRoIGQ9Ik02MTQgOTg2QzQ1MiA4MDEgMjk3IDkwNyAxNDkgNzU2QzM0IDYzOSAxMyAzNzAgMjE4IDI5MkMzNTcgMjM5IDU1MyAzMTkgNjE0IDQyMVpNMjI0IDU2NEMyMjQgMzY1IDQ4MiAzNTQgNDgyIDU2NEM0ODIgODAxIDIyNCA3NzkgMjI0IDU2NFoiLz48cGF0aCBkPSJNNjQwIDk4NlYzODhDOTAxIDE4NyAxMTk3IDI1NCAxMTk3IDU0OEMxMTk3IDcxOSAxMDk1IDgxOCA5NDYgODQ2QzgyOSA4NjggNzIyIDg4NiA2NDAgOTg2Wk03NzggNDQ0Vjc0NkM5MjggNzM2IDEwMjYgNzAzIDEwMjYgNTYxQzEwMjYgNDQzIDkzMSAzODQgNzc4IDQ0NFoiLz48cGF0aCBkPSJNMTE3IDg2NFE0NTIgODUyIDYyNyAxMDIwUTQ2MyA4OTQgMTM5IDkxMVpNMTEzNyA4NjRRODAyIDg1MiA2MjcgMTAyMFE3OTEgODk0IDExMTUgOTExWiIvPjwvZz48L3N2Zz4NCg==" alt=""><span>โอกาสดี<small>OKARDDEE</small></span></button><button id="explore" onclick="toggleSearch()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><span>ค้นหา</span></button><button id="saved" class="pill"></button></header>
 <div class="stage"><div class="copy"><div class="eyebrow">OPPORTUNITY FINDER</div><h1>โอกาสดี ๆ<br>ที่<em>ตรงกับคุณ</em></h1><p>ค้นหาทุน เวทีประกวด และหลักสูตรอบรมในไทยและต่างประเทศ</p>
@@ -196,6 +197,25 @@ function keyword(i){
 let d=data[i],hay=[cats[d[0]],...d.slice(1),d[2]==='ไทย'?'ในประเทศ':'ต่างประเทศ',['ทุนการศึกษา ปริญญาโท','แข่งขัน','ปัญญาประดิษฐ์','ทุนวิจัย','แข่งขัน','อบรม'][i]].join(' ').toLowerCase()
 return q.value.toLowerCase().trim().split(/[\s,]+/).every(x=>hay.includes(x))
 }
+const viewIds=['demo-japan-masters','demo-community-innovation','demo-ai-teacher','demo-school-research','demo-youth-academic','demo-korea-leaders']
+const storageKey=i=>'okarddee.views.'+viewIds[i]
+function readCount(i){
+ try{const n=Number(localStorage[storageKey(i)]);return Number.isSafeInteger(n)&&n>=0?n:0}catch{return 0}
+}
+const totals=viewIds.map((_,i)=>readCount(i))
+function viewBadge(i){
+ return '<span class="views" data-view="'+i+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><span>'+viewLabel(i)+'</span></span>'
+}
+function viewLabel(i){return 'เปิดดูในเบราว์เซอร์นี้ '+totals[i].toLocaleString('th-TH')+' ครั้ง'}
+function refreshView(i){
+ if(document.querySelectorAll)document.querySelectorAll('[data-view="'+i+'"] span').forEach(el=>el.textContent=viewLabel(i))
+}
+function countView(i){
+ totals[i]=Math.max(readCount(i),totals[i])+1
+ try{localStorage[storageKey(i)]=String(totals[i])}catch{}
+ refreshView(i)
+}
+window.addEventListener('storage',e=>viewIds.forEach((_,i)=>{if(!e.key||e.key===storageKey(i)){totals[i]=readCount(i);refreshView(i)}}))
 function draw(){
 $('.choose').innerHTML='ฉันเป็น '+roles.map((x,i)=>'<button aria-pressed="'+(role===i)+'" class="'+(role===i?'selected':'')+'" onclick="choose('+i+')">'+x+'</button>').join('')
 $('#saved').innerHTML=icon(only)+' บันทึกไว้ ('+ids.length+')'
@@ -204,14 +224,14 @@ let list=data.map((d,i)=>i).filter(i=>{let d=data[i];return (!only||ids.includes
 let rank=i=>(days(i)<=0?10000:0)+(!sort.selectedIndex&&role>=0&&!matches[i].includes(role)?1000:0)+days(i)
 list.sort((a,b)=>rank(a)-rank(b))
 $('h2').textContent=(only?'บันทึกไว้':finding?'ผลการค้นหา':q.value||cat||area.selectedIndex?'ผลการค้นหา':role>=0&&!sort.selectedIndex?'แนะนำสำหรับ'+roles[role]:'สำรวจโอกาส')+' · '+list.length
-$('section').innerHTML=list.map(i=>{let [c,t,l,a,b,e]=data[i],n=days(i);return '<article onclick="detail('+i+')"><div class="row"><div class="label" style="color:'+colors[c]+'">'+symbol(c)+cats[c]+' · '+l+'</div><button class="mark" aria-label="บันทึก '+t+'" aria-pressed="'+ids.includes(i)+'" onclick="event.stopPropagation();save('+i+')">'+icon(ids.includes(i))+'</button></div><h3>'+t+'</h3><p>"'+a+(finding&&!ages[i]?'<br><span class="tag">ไม่ระบุเกณฑ์อายุ</span>':'')+'</p><div class="row foot"><span class="'+(n<=7?'urgent':'')+'">'+(n<=0?'ปิดรับแล้ว':n===1?'ปิดรับวันนี้':'เหลือ '+(n-1)+' วัน')+' · '+e+'</span><button aria-label="ดู '+t+'">ดูข้อมูล ↗</button></div></article>'}).join('')||'<div><p>'+(only&&!ids.length?'กดรูปที่คั่นบนประกาศเพื่อเก็บไว้ในเครื่องนี้':'ไม่พบรายการที่ตรงกับเงื่อนไข')+'</p><button class="go" onclick="finding?clearSearch():resetAll()">ดูทั้งหมด</button></div>'
+$('section').innerHTML=list.map(i=>{let [c,t,l,a,b,e]=data[i],n=days(i);return '<article onclick="detail('+i+')"><div class="row"><div class="label" style="color:'+colors[c]+'">'+symbol(c)+cats[c]+' · '+l+'</div><button class="mark" aria-label="บันทึก '+t+'" aria-pressed="'+ids.includes(i)+'" onclick="event.stopPropagation();save('+i+')">'+icon(ids.includes(i))+'</button></div><h3>'+t+'</h3><p>'+a+(finding&&!ages[i]?'<br><span class="tag">ไม่ระบุเกณฑ์อายุ</span>':'')+'</p>'+viewBadge(i)+'<div class="row foot"><span class="'+(n<=7?'urgent':'')+'">'+(n<=0?'ปิดรับแล้ว':n===1?'ปิดรับวันนี้':'เหลือ '+(n-1)+' วัน')+' · '+e+'</span><button aria-label="ดู '+t+'">ดูข้อมูล ↗</button></div></article>'}).join('')||'<div><p>'+(only&&!ids.length?'กดรูปที่คั่นบนประกาศเพื่อเก็บไว้ในเครื่องนี้':'ไม่พบรายการที่ตรงกับเงื่อนไข')+'</p><button class="go" onclick="finding?clearSearch():resetAll()">ดูทั้งหมด</button></div>'
 if(finding){syncSearch(list);picks=[];return}
 picks=list.filter(i=>days(i)>0&&(only||role<0||matches[i].includes(role)));if(!picks.length)picks=list.filter(i=>days(i)>0);picks=picks.slice(0,3);idx=0;show()
 }
 function show(){
 let i=picks[idx],box=$('.glass')
 box.hidden=i===undefined;box.style.display=box.hidden?'none':'block'
-if(!box.hidden){box.innerHTML='<i>↗</i><span>ตัวอย่าง • '+cats[data[i][0]]+' / '+data[i][2]+'</span><b>'+data[i][1]+'</b>';box.onclick=()=>detail(i)}
+if(!box.hidden){box.innerHTML='<i>↗</i><span>ตัวอย่าง • '+cats[data[i][0]]+' / '+data[i][2]+'</span><b>'+data[i][1]+'</b>'+viewBadge(i);box.onclick=()=>detail(i)}
 $('.controls').innerHTML=picks.map((x,k)=>'<button aria-label="รายการ '+(k+1)+'" class="'+(idx===k?'current':'')+'" onclick="idx='+k+';show()"></button>').join('')+'<button id="pause" aria-label="'+(paused?'เล่น':'หยุด')+'ภาพเคลื่อนไหว" onclick="paused=!paused;show();document.querySelector(&quot;#pause&quot;).focus()">'+(paused?'▶':'Ⅱ')+'</button>'
 
 }
@@ -254,7 +274,7 @@ if(typeof requestAnimationFrame==='function'){
 setInterval(()=>{if(!paused&&!modal.open&&picks.length>1&&!document.hidden&&!$('.visual').matches(':hover,:focus-within')){idx=(idx+1)%picks.length;show()}},5500)
 let dayKey=days(0);setInterval(()=>{if(dayKey!==days(0)){dayKey=days(0);draw()}},60000)
 function save(i){ids=ids.includes(i)?ids.filter(x=>x!==i):ids.concat(i);try{localStorage.okarddee=JSON.stringify(ids)}catch{}draw()}
-function detail(i){let [c,t,l,a,b,e]=data[i];modal.innerHTML='<div class="row">'+cats[c]+' • '+l+'<button class="pill" onclick="modal.close()">ปิด ×</button></div><h2>'+t+'</h2><b>ใครสมัครได้</b><p>'+a+'</p><b>สิ่งที่ได้รับ</b><p>'+b+'</p><b>ปิดรับ '+e+'</b><p class="tag">ประกาศจำลอง ยังไม่มีลิงก์สมัครจริง</p><button class="go" onclick="modal.close();save('+i+')">'+(ids.includes(i)?'นำออกจากรายการ':'บันทึกไว้ในเครื่องนี้')+'</button>';modal.showModal()}
+function detail(i){let [c,t,l,a,b,e]=data[i];modal.innerHTML='<div class="row">'+cats[c]+' • '+l+'<button class="pill" onclick="modal.close()">ปิด ×</button></div><h2>'+t+'</h2><b>ใครสมัครได้</b><p>'+a+'</p><b>สิ่งที่ได้รับ</b><p>'+b+'</p><b>ปิดรับ '+e+'</b><p class="tag">ประกาศจำลอง ยังไม่มีลิงก์สมัครจริง</p><button class="go" onclick="modal.close();save('+i+')">'+(ids.includes(i)?'นำออกจากรายการ':'บันทึกไว้ในเครื่องนี้')+'</button>';modal.showModal();countView(i)}
 function resetAll(s=false){only=s;sort.selectedIndex=0;cat=area.selectedIndex=0;q.value='';draw()}
 $('#saved').onclick=()=>{resetAll(!only);$('main').scrollIntoView()}
 q.oninput=area.onchange=draw;$('form').onsubmit=e=>{e.preventDefault();draw();$('main').scrollIntoView()};draw()
