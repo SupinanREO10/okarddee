@@ -362,7 +362,8 @@ get('dp-start').onclick=()=>{if(hasPassport())location.href='passport.html#passp
 dialog.addEventListener('cancel',e=>{e.preventDefault();dismiss()});dialog.addEventListener('close',()=>{document.body.style.overflow='';updateBanner();banner.focus({preventScroll:true})});
 get('dp-create').onclick=()=>{const life=get('dp-life').value,goals=selected();if(!life||goals.length<1||goals.length>3){get('dp-error').textContent='กรุณาเลือกช่วงชีวิตและความฝัน 1–3 ข้อ';return}if(hasPassport()){location.href='passport.html#passport';return}const p={nickname:get('dp-nickname').value.trim().slice(0,32)||'นักเดินทาง',life,goals,created:new Date().toISOString(),progress:{},earned:['first']};if(!write(key,p)){get('dp-error').textContent='เบราว์เซอร์ไม่อนุญาตให้บันทึกพาสปอร์ต สามารถข้ามไปยังเว็บไซต์ได้';return}get('dp-book-name').textContent=p.nickname;write(skipKey,true);updateBanner();phase('done')};
 banner.addEventListener('click',e=>{if(!hasPassport()&&typeof dialog.showModal==='function'&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){e.preventDefault();open()}});updateBanner();
-if(!location.hash&&(direct||(!hasPassport()&&!read(skipKey))))open();
+// Every direct homepage visit presents the optional welcome. Deep links stay uninterrupted.
+if(!location.hash)open();
 })();
 </script>
 </html>
