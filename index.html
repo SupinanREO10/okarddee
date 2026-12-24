@@ -352,16 +352,17 @@ function write(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}ca
 function hasPassport(){const p=read(key);return !!(p&&typeof p.nickname==='string'&&typeof p.life==='string'&&Array.isArray(p.goals)&&p.goals.length&&p.goals.every(g=>Number.isInteger(g)&&g>=0&&g<goalNames.length))}
 function updateBanner(){if(hasPassport()){banner.querySelector('.dream-btn').textContent='เปิดพาสปอร์ตของฉัน ↗';banner.querySelector('.dream-copy span').textContent='ดูโอกาสที่ตรงกับความฝันและติดตามการเดินทางของคุณ'}}
 function phase(name){for(const el of dialog.querySelectorAll('[data-step]'))el.hidden=el.dataset.step!==name;dialog.classList.toggle('dp-open',name!=='welcome');dialog.classList.toggle('dp-claimed',name==='done');dialog.setAttribute('aria-labelledby',name==='welcome'?'dp-title':name==='setup'?'dp-form-title':'dp-done-title');if(name==='setup'){get('dp-form-title').focus({preventScroll:true});dialog.scrollTop=0}if(name==='done')get('dp-done-title').focus({preventScroll:true})}
-function open(){if(dialog.open||typeof dialog.showModal!=='function')return;phase('welcome');dialog.showModal();get('dp-start').focus({preventScroll:true});document.body.style.overflow='hidden'}
-function dismiss(){write(skipKey,true);dialog.close()}
+function open(){if(dialog.open||typeof dialog.showModal!=='function')return;phase('welcome');get('dp-start').textContent=hasPassport()?'เปิด Dream Passport ของฉัน ↗':'เปิดพาสปอร์ตของฉัน →';dialog.showModal();get('dp-start').focus({preventScroll:true});document.body.style.overflow='hidden'}
+const direct=new URLSearchParams(location.search||'').get('dream')==='1';
+function dismiss(){write(skipKey,true);if(direct){try{const url=new URL(location.href);url.searchParams.delete('dream');history.replaceState(history.state,'',url.href)}catch{}}dialog.close()}
 get('dp-goals').innerHTML=goalNames.map((v,i)=>'<label class="dp-goal"><input type="checkbox" value="'+i+'"><span>'+v+'</span></label>').join('');
 const selected=()=>Array.from(get('dp-goals').querySelectorAll('input:checked'),x=>Number(x.value));
 get('dp-goals').addEventListener('change',e=>{if(selected().length>3){e.target.checked=false;get('dp-error').textContent='เลือกได้สูงสุด 3 ความฝัน'}else get('dp-error').textContent=''});
-get('dp-start').onclick=()=>phase('setup');get('dp-back').onclick=()=>phase('welcome');get('dp-skip').onclick=dismiss;get('dp-browse').onclick=dismiss;
+get('dp-start').onclick=()=>{if(hasPassport())location.href='passport.html#passport';else phase('setup')};get('dp-back').onclick=()=>phase('welcome');get('dp-skip').onclick=dismiss;get('dp-browse').onclick=dismiss;
 dialog.addEventListener('cancel',e=>{e.preventDefault();dismiss()});dialog.addEventListener('close',()=>{document.body.style.overflow='';updateBanner();banner.focus({preventScroll:true})});
 get('dp-create').onclick=()=>{const life=get('dp-life').value,goals=selected();if(!life||goals.length<1||goals.length>3){get('dp-error').textContent='กรุณาเลือกช่วงชีวิตและความฝัน 1–3 ข้อ';return}if(hasPassport()){location.href='passport.html#passport';return}const p={nickname:get('dp-nickname').value.trim().slice(0,32)||'นักเดินทาง',life,goals,created:new Date().toISOString(),progress:{},earned:['first']};if(!write(key,p)){get('dp-error').textContent='เบราว์เซอร์ไม่อนุญาตให้บันทึกพาสปอร์ต สามารถข้ามไปยังเว็บไซต์ได้';return}get('dp-book-name').textContent=p.nickname;write(skipKey,true);updateBanner();phase('done')};
 banner.addEventListener('click',e=>{if(!hasPassport()&&typeof dialog.showModal==='function'&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){e.preventDefault();open()}});updateBanner();
-if(!location.hash&&!hasPassport()&&!read(skipKey))open();
+if(!location.hash&&(direct||(!hasPassport()&&!read(skipKey))))open();
 })();
 </script>
 </html>
