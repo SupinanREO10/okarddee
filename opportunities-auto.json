@@ -1,0 +1,76 @@
+[
+  {
+    "id": "OKD-FUND-2570-001",
+    "category": "ทุน",
+    "title": "ทุน CP ALL–ศอ.บต. 2570 รวม 600 ทุน สำหรับผู้เรียนใน 5 จังหวัดชายแดนภาคใต้",
+    "deadline": "30 ธ.ค. 2569",
+    "audience": "ผู้สมัครระดับ ปวช. ปวส. หรือปริญญาตรี ซึ่งมีทะเบียนบ้านและจบสถานศึกษาในนราธิวาส ปัตตานี ยะลา สตูล หรือสงขลา; ไม่ขยายความเป็นเงื่อนไขสัญชาติ",
+    "age": "ต้นทางไม่ระบุเป็นตัวเลข",
+    "description": "หน้า ศอ.บต. ยังจัดอยู่ใน “โครงการที่เปิดรับสมัคร”; รับ 12 ต.ค.–30 ธ.ค. 2569; 600 ทุน ระดับ ปวช./ปวส./ปริญญาตรี; ต้องมีชื่อในทะเบียนบ้านและจบสถานศึกษาในนราธิวาส ปัตตานี ยะลา สตูล หรือสงขลา; ทุนค่าเล่าเรียน ค่าครองชีพ 1,500 บาท/เดือน และบรรจุเป็นพนักงานเมื่อสำเร็จตามหลักสูตร; สมัครออนไลน์ที่ https://scholarship.sbpac.go.th/?page=apply&scholarship_id=1",
+    "apply": "https://scholarship.sbpac.go.th/?page=apply&scholarship_id=1",
+    "sources": [
+      "https://scholarship.sbpac.go.th/?page=apply&scholarship_id=1",
+      "https://scholarship.sbpac.go.th/",
+      "https://scholarship.sbpac.go.th/uploads/scholarships/8058d6b85c9ddbf2e13052303369e31b.pdf",
+      "https://www.sbpac.go.th/home/?p=176264"
+    ],
+    "facts": "หน้า ศอ.บต. ยังจัดอยู่ใน “โครงการที่เปิดรับสมัคร”; รับ 12 ต.ค.–30 ธ.ค. 2569; 600 ทุน ระดับ ปวช./ปวส./ปริญญาตรี; ต้องมีชื่อในทะเบียนบ้านและจบสถานศึกษาในนราธิวาส ปัตตานี ยะลา สตูล หรือสงขลา; ทุนค่าเล่าเรียน ค่าครองชีพ 1,500 บาท/เดือน และบรรจุเป็นพนักงานเมื่อสำเร็จตามหลักสูตร; สมัครออนไลน์ที่ https://scholarship.sbpac.go.th/?page=apply&scholarship_id=1",
+    "limits": "ข้อความร่างตรวจย้อนกลับได้ แต่ห้ามเขียนว่า “เฉพาะสัญชาติไทย” เพราะประกาศไม่ระบุโดยตรง; ควรใช้ถ้อยคำต้นทางว่า “จะได้รับการบรรจุเป็นพนักงาน” แทนคำกว้างว่า “มีงานหลังจบ”; ไม่พบประกาศแก้ไข/ขยายเวลาจากการค้นแหล่งทางการ",
+    "deadlineISO": "2026-12-30",
+    "checked": "2026-12-25",
+    "limited": false,
+    "checks": [
+      {
+        "url": "https://scholarship.sbpac.go.th/?page=apply&scholarship_id=1",
+        "final": "https://scholarship.sbpac.go.th/?page=apply&scholarship_id=1",
+        "status": 200
+      },
+      {
+        "url": "https://scholarship.sbpac.go.th/",
+        "final": "https://scholarship.sbpac.go.th/",
+        "status": 200
+      },
+      {
+        "url": "https://scholarship.sbpac.go.th/uploads/scholarships/8058d6b85c9ddbf2e13052303369e31b.pdf",
+        "final": "https://scholarship.sbpac.go.th/uploads/scholarships/8058d6b85c9ddbf2e13052303369e31b.pdf",
+        "status": 200
+      },
+      {
+        "url": "https://www.sbpac.go.th/home/?p=176264",
+        "final": "https://www.sbpac.go.th/home/?p=176264",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "id": "OKD-CONT-2570-001",
+    "category": "ประกวด/แข่งขัน",
+    "title": "SDM GOT TALENT 2027 ประกวดความสามารถ ณ พิพิธภัณฑ์สิรินธร",
+    "deadline": "3 ม.ค. 2570",
+    "audience": "ผู้สมัครเดี่ยวหรือทีม ไม่จำกัดเพศ; ต้นทางไม่ระบุสัญชาติหรือจำนวนสมาชิกสูงสุด",
+    "age": "8–35 ปี",
+    "description": "SDM GOT TALENT 2027 อายุ 8–35 ปี ไม่จำกัดเพศ สมัครเดี่ยวหรือทีม จำกัด 12 Talent; ปิด 3 ม.ค. 2570; แข่ง 9 ม.ค. 2570 เวลา 13.30 น. ณ พิพิธภัณฑ์สิรินธร จ.กาฬสินธุ์; หน้ากรมทรัพยากรธรณีเผยแพร่ลิงก์สมัคร https://forms.gle/Km1QhMRLtU4BahWs6",
+    "apply": "https://forms.gle/Km1QhMRLtU4BahWs6",
+    "sources": [
+      "https://forms.gle/Km1QhMRLtU4BahWs6",
+      "https://e-service.dmr.go.th/museum-kal-calendar/การประกวด-sdm-got-talent-2027/"
+    ],
+    "facts": "SDM GOT TALENT 2027 อายุ 8–35 ปี ไม่จำกัดเพศ สมัครเดี่ยวหรือทีม จำกัด 12 Talent; ปิด 3 ม.ค. 2570; แข่ง 9 ม.ค. 2570 เวลา 13.30 น. ณ พิพิธภัณฑ์สิรินธร จ.กาฬสินธุ์; หน้ากรมทรัพยากรธรณีเผยแพร่ลิงก์สมัคร https://forms.gle/Km1QhMRLtU4BahWs6",
+    "limits": "ข้อความร่างตรงต้นทาง; ไม่พบประกาศแก้ไข/เลื่อน/ยกเลิก แต่ไม่ได้เปิดหรือส่ง Google Forms จึงยืนยันได้เพียงว่าหน้าทางการเผยแพร่ลิงก์ ไม่ยืนยันว่าฟอร์มยังรับคำตอบหรือมีที่ว่าง; ห้ามกล่าวว่า “ฟรี”, “เฉพาะคนไทย” หรือกำหนดจำนวนสมาชิกสูงสุด เพราะต้นทางไม่ระบุ",
+    "deadlineISO": "2027-01-03",
+    "checked": "2026-12-25",
+    "limited": true,
+    "checks": [
+      {
+        "url": "https://forms.gle/Km1QhMRLtU4BahWs6",
+        "final": "https://docs.google.com/forms/d/e/1FAIpQLSejtlg8l1K9p_LQD7YPyLkEGF4ghsBrOVYpjDPgKZte-PoCYw/viewform?usp=send_form",
+        "status": 200
+      },
+      {
+        "url": "https://e-service.dmr.go.th/museum-kal-calendar/การประกวด-sdm-got-talent-2027/",
+        "final": "https://e-service.dmr.go.th/museum-kal-calendar/%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%81%E0%B8%A7%E0%B8%94-sdm-got-talent-2027/",
+        "status": 200
+      }
+    ]
+  }
+]
