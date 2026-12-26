@@ -72,5 +72,61 @@
         "status": 200
       }
     ]
+  },
+  {
+    "id": "OKD-SCH-2026-001",
+    "category": "ทุน",
+    "title": "ทุน Child Impact Foundation ป.ตรี/ป.โท ปี 2570 สูงสุด 160,000 บาท",
+    "deadline": "31 ม.ค. 2570 หรือเมื่อคัดเลือกผู้เหมาะสมครบ",
+    "audience": "คนไทย สมาชิก SDA ที่ศึกษาหรือเตรียมศึกษาสาขาตามประกาศ",
+    "age": "ไม่เกิน 35 ปี",
+    "description": "ทุน Child Impact Foundation 2 ทุน สำหรับคนไทยอายุไม่เกิน 35 ปี สมาชิก SDA; ป.ตรีสูงสุด 160,000 บาท ป.โทสูงสุด 150,000 บาท; ผูกพันทำงาน 4 ปี; ปิด 31 ม.ค. 2570 หรือเมื่อได้ผู้เหมาะสม; สมัครโดยส่ง PDF ทางอีเมลตามประกาศ",
+    "apply": "https://www.childimpactth.com/scholarship-applications-are-now-open/",
+    "sources": [
+      "https://www.childimpactth.com/scholarship-applications-are-now-open/"
+    ],
+    "facts": "ทุน Child Impact Foundation 2 ทุน สำหรับคนไทยอายุไม่เกิน 35 ปี สมาชิก SDA; ป.ตรีสูงสุด 160,000 บาท ป.โทสูงสุด 150,000 บาท; ผูกพันทำงาน 4 ปี; ปิด 31 ม.ค. 2570 หรือเมื่อได้ผู้เหมาะสม; สมัครโดยส่ง PDF ทางอีเมลตามประกาศ",
+    "limits": "เปิดหน้ามูลนิธิโดยตรงและพบรายละเอียด คุณสมบัติ กำหนดเวลา และวิธีสมัครครบ ไม่พบประกาศแก้ไขที่ขัดกัน",
+    "deadlineISO": "2027-01-31",
+    "checked": "2026-12-26",
+    "limited": false,
+    "checks": [
+      {
+        "url": "https://www.childimpactth.com/scholarship-applications-are-now-open/",
+        "final": "https://www.childimpactth.com/scholarship-applications-are-now-open/",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "id": "OKD-CNT-2026-002",
+    "category": "ประกวด/แข่งขัน",
+    "title": "3rd Thailand Kickboxing World Cup 2027 สมัครฟรีผ่าน GMAC",
+    "deadline": "23 ม.ค. 2570",
+    "audience": "นักกีฬาคิกบ็อกซิ่งตามรุ่นการแข่งขัน; ต้นทางไม่ระบุข้อจำกัดสัญชาติ",
+    "age": "7–40 ปี",
+    "description": "3rd Thailand Kickboxing World Cup 2027; อายุ 7–40 ปี; สมัครฟรีผ่าน GMAC; ปิด 23 ม.ค. 2570; แข่ง 3–8 ก.พ. 2570",
+    "apply": "https://gmac.app/match/558",
+    "sources": [
+      "https://kickboxingthailand.or.th/3rd-thailand-kickboxing-world-cup-2027/",
+      "https://gmac.app/match/558"
+    ],
+    "facts": "3rd Thailand Kickboxing World Cup 2027; อายุ 7–40 ปี; สมัครฟรีผ่าน GMAC; ปิด 23 ม.ค. 2570; แข่ง 3–8 ก.พ. 2570",
+    "limits": "เปิดหน้าสมาคมโดยตรง พบลิงก์สมัคร https://gmac.app/match/558 และข้อมูลครบ; หน้าไม่ระบุข้อจำกัดสัญชาติ จึงกล่าวได้เพียงว่าคนไทยอยู่ในกลุ่มที่สมัครได้ตามเงื่อนไข ไม่อ้างว่าสงวนสิทธิ์เฉพาะคนไทย; เครื่องมือเปิดปลายทาง GMAC ไม่สำเร็จ",
+    "deadlineISO": "2027-01-23",
+    "checked": "2026-12-26",
+    "limited": true,
+    "checks": [
+      {
+        "url": "https://gmac.app/match/558",
+        "final": "https://gmac.app/match/558",
+        "status": 200
+      },
+      {
+        "url": "https://kickboxingthailand.or.th/3rd-thailand-kickboxing-world-cup-2027/",
+        "final": "https://kickboxingthailand.or.th/3rd-thailand-kickboxing-world-cup-2027/",
+        "status": 200
+      }
+    ]
   }
 ]
