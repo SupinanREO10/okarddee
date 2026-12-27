@@ -129,6 +129,24 @@ article .mark{background:#f3f5f5}
 @media(max-width:380px){body:not(.find) .visual{height:350px}.portal-card{padding:9px 6px}.portal-card strong{font-size:13px}.portal-caption{display:none}.portal-icon{width:28px;height:28px}header .pill{padding:8px 6px}.portal-link{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.portal-deck,.horizon-portal,.sky,.portal-card,article,body:not(.find) .glass{transition:none!important}.portal-card:hover,.portal-card:focus-visible{transform:none}}
 html.horizon-paused .portal-deck,html.horizon-paused .horizon-portal,html.horizon-paused .sky{transition:none!important}
+/* Short desktop windows retain an immediately usable search field and scene. */
+@media(min-width:741px) and (max-height:650px){
+ body:not(.find) header{height:66px}
+ body:not(.find) .stage{min-height:410px;padding:25px 0 31px}
+ body:not(.find) h1{font-size:clamp(41px,4.8vw,64px);margin:13px 0 9px}
+ body:not(.find) .copy>p{font-size:15px;line-height:1.55;margin-bottom:15px}
+ body:not(.find) .choose{margin-top:11px}
+ .horizon-cta{margin-top:9px}
+ .portal-deck{top:23%;height:39%}
+ .portal-card{padding:9px 12px}
+ .portal-icon{width:30px;height:30px}
+ .portal-icon svg{width:20px;height:20px}
+ .portal-card strong{font-size:clamp(14px,1.6vw,20px)}
+ .portal-link{margin-top:2px}
+ body:not(.find) .glass{bottom:10%;padding:9px 14px;min-height:64px}
+ body:not(.find) .glass b{font-size:14px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ body:not(.find) .controls{bottom:1%}
+}
 </style>
 <div class="dark"><header><button onclick="home()"><img src="od.svg" alt=""><span>โอกาสดี<small>OKARDDEE</small></span></button><button id="explore" onclick="toggleSearch()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><span>ค้นหา</span></button><button id="saved" class="pill"></button></header>
 <div class="stage"><div class="copy"><div class="eyebrow">OKARDDEE · OPEN YOUR HORIZON</div><h1>เปิดโลกแห่ง<br><em>โอกาสของคุณ</em></h1><p>ค้นหาทุน เวทีประกวด และหลักสูตรอบรม ทั้งในไทยและต่างประเทศ ให้ทุกความฝันมีจุดเริ่มต้น</p>
