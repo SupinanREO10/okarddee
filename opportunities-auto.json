@@ -160,5 +160,49 @@
       }
     ],
     "publishedOn": "2026-12-29"
+  },
+  {
+    "id": "OKD-202612-FUND-03",
+    "category": "ทุน",
+    "title": "ทุนสร้างคน สร้างบัณฑิต รุ่น 26/2570 มูลนิธิดำรงชัยธรรม",
+    "deadline": "7 ก.พ. 2570 ส่งออนไลน์ภายใน 23.59 น. หรือส่งไปรษณีย์ไทยภายในวันเดียวกัน",
+    "audience": "นักเรียน ม.6 หรือ ปวช.3 ที่ขาดแคลนทุนทรัพย์ ผู้ปกครองมีรายได้ไม่แน่นอน และมีเกรดเฉลี่ย 5 ภาคเรียนอย่างน้อย 2.75",
+    "age": "ไม่เกิน 21 ปี ณ วันสมัคร",
+    "description": "ต้นทาง v1 เว็บและ Facebook v1.1 ทุนสร้างคน สร้างบัณฑิต รุ่น 26/2570 มูลนิธิดำรงชัยธรรม สำหรับผู้เรียน ม.6 หรือ ปวช.3 อายุไม่เกิน 21 ปี ณ วันสมัคร เกรดเฉลี่ยสะสม 5 ภาคเรียนอย่างน้อย 2.75 ขาดแคลนทุนทรัพย์ ผู้ปกครองมีรายได้ไม่แน่นอน ทุนให้เปล่า 72,000 บาทต่อปีบวกค่าเทอมตามจริง สำหรับ ป.ตรี ภาคปกติสถาบันรัฐ ต้องรักษาเกรดอย่างน้อย 2.75 และเลือกรับทุนเดียวรวมถึง กยศ. ปิด 7 ก.พ. 2570",
+    "apply": "https://www.damrongchaitham.com/_application/",
+    "sources": [
+      "https://www.damrongchaitham.com/_application/",
+      "https://www.damrongchaitham.com/_application/pdpa.php",
+      "https://www.damrongchaitham.com/register2027/manual/Manual%2070-3.pdf",
+      "https://www.gmmgrammy.com/newsroom/news-single.php?id=10495"
+    ],
+    "facts": "ต้นทาง v1 เว็บและ Facebook v1.1 ทุนสร้างคน สร้างบัณฑิต รุ่น 26/2570 มูลนิธิดำรงชัยธรรม สำหรับผู้เรียน ม.6 หรือ ปวช.3 อายุไม่เกิน 21 ปี ณ วันสมัคร เกรดเฉลี่ยสะสม 5 ภาคเรียนอย่างน้อย 2.75 ขาดแคลนทุนทรัพย์ ผู้ปกครองมีรายได้ไม่แน่นอน ทุนให้เปล่า 72,000 บาทต่อปีบวกค่าเทอมตามจริง สำหรับ ป.ตรี ภาคปกติสถาบันรัฐ ต้องรักษาเกรดอย่างน้อย 2.75 และเลือกรับทุนเดียวรวมถึง กยศ. ปิด 7 ก.พ. 2570",
+    "limits": "[1] หน้ามูลนิธิยืนยันคุณสมบัติและให้เลือกส่งเอกสารช่องทางเดียว ออนไลน์แนบลิงก์ Google Drive ภายใน 23.59 น. หรือส่งไปรษณีย์ไทยพร้อมแฟลชไดรฟ์โดยยึดตราประทับภายในวันเดียวกัน ตรงทั้งเว็บและโพสต์นักเรียนกับครู คู่มือหน้า 2 ยืนยันวงเงินและเงื่อนไขรับทุน ข่าวระบุเยาวชนไทย ไม่มีข้อกำหนดจำกัดเฉพาะสัญชาติไทยในหน้าคุณสมบัติ ลิงก์ลงทะเบียนเปิดถึงหน้าขอความยินยอม",
+    "deadlineISO": "2027-02-07",
+    "checked": "2026-12-30",
+    "limited": false,
+    "checks": [
+      {
+        "url": "https://www.damrongchaitham.com/_application/",
+        "final": "https://www.damrongchaitham.com/_application/",
+        "status": 200
+      },
+      {
+        "url": "https://www.damrongchaitham.com/_application/pdpa.php",
+        "final": "https://www.damrongchaitham.com/_application/pdpa.php",
+        "status": 200
+      },
+      {
+        "url": "https://www.damrongchaitham.com/register2027/manual/Manual%2070-3.pdf",
+        "final": "https://www.damrongchaitham.com/register2027/manual/Manual%2070-3.pdf",
+        "status": 200
+      },
+      {
+        "url": "https://www.gmmgrammy.com/newsroom/news-single.php?id=10495",
+        "final": "https://www.gmmgrammy.com/newsroom/news-single.php?id=10495",
+        "status": 200
+      }
+    ],
+    "publishedOn": "2026-12-30"
   }
 ]
